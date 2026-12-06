@@ -1,6 +1,7 @@
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { FLEET } from "../lib/data";
+import LiveListings from "../components/LiveListings";
 
 export default function AmbulancePage() {
   return (
@@ -348,6 +349,8 @@ export default function AmbulancePage() {
             </div>
           </button>
         </div>
+
+        <LiveListings type="ambulance" />
 
         <footer className="bg-slate-950 w-full py-12 px-12 border-t border-[#e9c176]/10 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 w-full">
           <div className="text-slate-500 font-label tracking-tight text-xs uppercase">© 2024 Obsidian Reserve. The Art of Arrival.</div>
