@@ -11,10 +11,9 @@ export default function AmbulancePage() {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;500;700&amp;display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
         <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-        <script>
-          {`tailwind.config = {
+        <script dangerouslySetInnerHTML={{ __html:
+          `tailwind.config = {
             darkMode: "class",
             theme: {
               extend: {
@@ -81,10 +80,10 @@ export default function AmbulancePage() {
                 }
               },
             }
-          }`}
-        </script>
-        <style>
-          {`.material-symbols-outlined {
+          }`
+        }} />
+        <style dangerouslySetInnerHTML={{ __html:
+          `.material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
           }
           body {
@@ -93,8 +92,8 @@ export default function AmbulancePage() {
             font-family: 'Manrope', sans-serif;
           }
           .serif-italic { font-family: 'Noto Serif', serif; font-style: italic; }
-          .serif-bold { font-family: 'Noto Serif', serif; font-weight: 700; }`}
-        </style>
+          .serif-bold { font-family: 'Noto Serif', serif; font-weight: 700; }`
+        }} />
       </Head>
 
       <body className="bg-background text-on-surface selection:bg-primary/30">

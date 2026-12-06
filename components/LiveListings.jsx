@@ -1,6 +1,8 @@
 // components/LiveListings.jsx — live web-sourced operators for one vehicle type.
 import { useEffect, useState } from "react";
 
+const PARTS = 3; // must match PARTS in lib/liveSearch.js
+
 const TITLES = {
   jet: "Private Jet Operators Worldwide",
   helicopter: "Helicopter Charter Operators",
@@ -11,19 +13,33 @@ const TITLES = {
 export default function LiveListings({ type, defaultLocation = "" }) {
   const [location, setLocation] = useState(defaultLocation);
   const [query, setQuery] = useState(defaultLocation);
-  const [state, setState] = useState({ loading: true, data: null, error: null });
+  const [state, setState] = useState({ pending: PARTS, results: [], configured: true, errors: [] });
 
+  // Fire every slice at once and merge each as it lands, so results appear progressively.
   useEffect(() => {
     let alive = true;
-    setState(s => ({ ...s, loading: true, error: null }));
-    fetch(`/api/live-search?type=${type}&location=${encodeURIComponent(query)}`)
-      .then(r => r.json())
-      .then(data => alive && setState({ loading: false, data, error: data.error || null }))
-      .catch(e => alive && setState({ loading: false, data: null, error: e.message }));
+    setState({ pending: PARTS, results: [], configured: true, errors: [] });
+    for (let part = 0; part < PARTS; part++) {
+      fetch(`/api/live-search?type=${type}&part=${part}&location=${encodeURIComponent(query)}`)
+        .then(r => r.json())
+        .then(d => d, e => ({ error: e.message }))
+        .then(d => alive && setState(s => {
+          const seen = new Set(s.results.map(r => r.url + (r.model || "")));
+          const fresh = (d.results || []).filter(r => !seen.has(r.url + (r.model || "")));
+          return {
+            pending: s.pending - 1,
+            results: [...s.results, ...fresh],
+            configured: d.configured ?? s.configured,
+            errors: d.error ? [...s.errors, d.error] : s.errors,
+          };
+        }));
+    }
     return () => { alive = false; };
   }, [type, query]);
 
-  const results = state.data?.results || [];
+  const { results, pending, configured, errors } = state;
+  const done = pending === 0;
+  const failed = done && !results.length && errors.length === PARTS;
 
   return (
     <section className="max-w-7xl mx-auto px-6 py-16 text-white">
@@ -40,12 +56,12 @@ export default function LiveListings({ type, defaultLocation = "" }) {
         </form>
       </div>
 
-      {state.loading && <p className="text-slate-400 text-sm">Searching the web…</p>}
-      {!state.loading && state.error && <p className="text-red-400 text-sm">Live search failed: {state.error}</p>}
-      {!state.loading && state.data && !state.data.configured && (
+      {!done && <p className="text-slate-400 text-sm mb-4">Searching the web{results.length ? ` — ${results.length} found so far` : "…"}</p>}
+      {failed && <p className="text-red-400 text-sm">Live search failed: {errors[0]}</p>}
+      {done && !configured && (
         <p className="text-slate-400 text-sm">Live search runs on Vercel (AI Gateway). Locally, run `vercel env pull` first.</p>
       )}
-      {!state.loading && state.data?.configured && !results.length && !state.error && (
+      {done && configured && !results.length && !failed && (
         <p className="text-slate-400 text-sm">No operators found{query ? ` near ${query}` : ""}. Try a broader location.</p>
       )}
 
