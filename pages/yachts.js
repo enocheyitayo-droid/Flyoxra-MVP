@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
+import LiveListings from "../components/LiveListings";
 
 export default function YachtsPage() {
   return (
@@ -213,6 +214,8 @@ export default function YachtsPage() {
           </div>
         </div>
       </div>
+
+      <LiveListings type="yacht" />
 
       <footer className="mt-20 px-12 py-12 border-t border-primary/5 bg-surface-container-lowest">
         <div className="max-w-screen-2xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">

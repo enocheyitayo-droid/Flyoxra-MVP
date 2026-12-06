@@ -1,6 +1,7 @@
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { FLEET } from "../lib/data";
+import LiveListings from "../components/LiveListings";
 
 export default function AmbulancePage() {
   return (
@@ -10,10 +11,9 @@ export default function AmbulancePage() {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;500;700&amp;display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
         <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-        <script>
-          {`tailwind.config = {
+        <script dangerouslySetInnerHTML={{ __html:
+          `tailwind.config = {
             darkMode: "class",
             theme: {
               extend: {
@@ -80,10 +80,10 @@ export default function AmbulancePage() {
                 }
               },
             }
-          }`}
-        </script>
-        <style>
-          {`.material-symbols-outlined {
+          }`
+        }} />
+        <style dangerouslySetInnerHTML={{ __html:
+          `.material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
           }
           body {
@@ -92,8 +92,8 @@ export default function AmbulancePage() {
             font-family: 'Manrope', sans-serif;
           }
           .serif-italic { font-family: 'Noto Serif', serif; font-style: italic; }
-          .serif-bold { font-family: 'Noto Serif', serif; font-weight: 700; }`}
-        </style>
+          .serif-bold { font-family: 'Noto Serif', serif; font-weight: 700; }`
+        }} />
       </Head>
 
       <body className="bg-background text-on-surface selection:bg-primary/30">
@@ -348,6 +348,8 @@ export default function AmbulancePage() {
             </div>
           </button>
         </div>
+
+        <LiveListings type="ambulance" />
 
         <footer className="bg-slate-950 w-full py-12 px-12 border-t border-[#e9c176]/10 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 w-full">
           <div className="text-slate-500 font-label tracking-tight text-xs uppercase">© 2024 Obsidian Reserve. The Art of Arrival.</div>
