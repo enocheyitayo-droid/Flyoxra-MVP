@@ -54,7 +54,7 @@ export default function LiveListings({ type, defaultLocation = "" }) {
           <a key={r.url + (r.model || "")} href={r.url} target="_blank" rel="noopener noreferrer nofollow"
             className="block rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-[#e9c176]/60 transition">
             <div className="flex items-center justify-between gap-3 mb-3">
-              <span className="text-[10px] uppercase tracking-[0.3em] text-[#e9c176]">{r.source === "perplexity" ? "AI verified" : "Google"}</span>
+              <span className="text-[10px] uppercase tracking-[0.3em] text-[#e9c176]">{r.source === "perplexity" ? "AI verified" : r.source === "google" ? "Google" : "Web"}</span>
               <span className="text-[10px] text-slate-500 truncate">{r.operator}</span>
             </div>
             <h3 className="font-serif text-lg leading-snug mb-2 line-clamp-2">{r.title}</h3>
