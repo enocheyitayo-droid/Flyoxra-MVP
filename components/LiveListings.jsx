@@ -43,7 +43,7 @@ export default function LiveListings({ type, defaultLocation = "" }) {
       {state.loading && <p className="text-slate-400 text-sm">Searching the web…</p>}
       {!state.loading && state.error && <p className="text-red-400 text-sm">Live search failed: {state.error}</p>}
       {!state.loading && state.data && !state.data.configured && (
-        <p className="text-slate-400 text-sm">Live search is not configured yet (set SERPER_API_KEY, GOOGLE_CSE_KEY/GOOGLE_CSE_ID or PERPLEXITY_API_KEY).</p>
+        <p className="text-slate-400 text-sm">Live search runs on Vercel (AI Gateway). Locally, run `vercel env pull` first.</p>
       )}
       {!state.loading && state.data?.configured && !results.length && !state.error && (
         <p className="text-slate-400 text-sm">No operators found{query ? ` near ${query}` : ""}. Try a broader location.</p>
@@ -51,7 +51,7 @@ export default function LiveListings({ type, defaultLocation = "" }) {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {results.map(r => (
-          <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer nofollow"
+          <a key={r.url + (r.model || "")} href={r.url} target="_blank" rel="noopener noreferrer nofollow"
             className="block rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-[#e9c176]/60 transition">
             <div className="flex items-center justify-between gap-3 mb-3">
               <span className="text-[10px] uppercase tracking-[0.3em] text-[#e9c176]">{r.source === "perplexity" ? "AI verified" : "Google"}</span>
